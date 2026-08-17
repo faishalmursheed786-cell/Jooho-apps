@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProManager - Enterprise Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-cube"></i>
+                <span>ProManager</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li data-tab="projects"><i class="fa-solid fa-diagram-project"></i> Projects</li>
+                <li data-tab="team"><i class="fa-solid fa-users"></i> Team Members</li>
+                <li data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearch" placeholder="Search projects, tasks, or users...">
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Shah+Faishal&background=0D8ABC&color=fff" alt="User">
+                        <span>Shah Faishal</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="content-section active">
+                <div class="page-title">
+                    <h1>Dashboard Overview</h1>
+                    <button class="primary-btn" id="openModalBtn"><i class="fa-solid fa-plus"></i> New Project</button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Projects</h3>
+                            <p id="totalProjectsCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <h3>Completed</h3>
+                            <p id="completedProjectsCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>Pending Tasks</h3>
+                            <p id="pendingProjectsCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table Section -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Active Projects & Infrastructure Status</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Deadline</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectTableBody">
+                            <!-- Dynamic Data will load here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Projects View -->
+            <section id="projects" class="content-section">
+                <div class="page-title">
+                    <h1>Projects Management</h1>
+                </div>
+                <div class="card-grid" id="projectsCardGrid">
+                    <!-- Dynamic Grid Cards -->
+                </div>
+            </section>
+
+            <!-- Team View -->
+            <section id="team" class="content-section">
+                <div class="page-title"><h1>Team Members</h1></div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Engineer&background=random" alt="">
+                        <h3>Shah Faishal</h3>
+                        <p>Lead Project Engineer</p>
+                        <span class="badge online">Active</span>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="">
+                        <h3>System Admin</h3>
+                        <p>Network Operations</p>
+                        <span class="badge online">Active</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings" class="content-section">
+                <div class="page-title"><h1>Application Settings</h1></div>
+                <div class="settings-card">
+                    <h3>Data Management</h3>
+                    <p>Clear all local cached data or export backup configurations.</p>
+                    <button class="danger-btn" id="clearDataBtn">Reset Database</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Project</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label>Project Name</label>
+                        <input type="text" id="pName" required placeholder="e.g., Data Center Rack Setup">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="pCategory">
+                            <option value="Networking">Networking</option>
+                            <option value="AV & Automation">AV & Automation</option>
+                            <option value="CCTV & VMS">CCTV & VMS</option>
+                            <option value="AutoCAD Design">AutoCAD Design</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="pStatus">
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline</label>
+                        <input type="date" id="pDate" required>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">Save Project</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
